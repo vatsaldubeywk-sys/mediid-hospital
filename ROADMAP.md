@@ -15,7 +15,7 @@ The review demo connects three tasks through one patient ID. A patient enters a 
 | 6 First aid | Offline red-flag detection, optional Gemini and browser speech input | Keyword and mocked provider tests. Live model and microphone checks pending |
 | 7 Ambulance | GPS or address, reception queue and patient tracker | Browser tests with simulated GPS permissions, polling and sequential dispatch |
 | 8 Review | Demo access, responsive styling, automated tests and runbook | Desktop and 360 px checks. See README for device testing |
-| 9 Hosting | Pending an approved hosting target and access | No public URL. Local files and in-process limits require adaptation for serverless hosting |
+| 9 Hosting | Render Singapore with Supabase Mumbai | HTTPS workflows verified with fictional data. Google credential setup and live OAuth verification are separate steps. |
 
 ## Missing requirements and next milestones
 
@@ -33,6 +33,6 @@ The plan leaves the following decisions open. Each row gives a proposed owner an
 ## Suggested sequence
 
 1. **Review demo** — Run the README walkthrough with synthetic data. Test the camera and microphone on intended devices. Configure a test model if needed. Verify any ABHA comparisons against current official sources before presenting them.
-2. **Private staging** — Choose a host and database, implement durable proof storage, restrict access and migrate a dedicated test database. Test a backup restore, failed deployment rollback and all three roles over HTTPS.
+2. **Private staging** — Isolate any pilot from the training service. Test backup restoration, rollback, monitoring and the three roles over HTTPS.
 3. **Pilot readiness** — Complete the access, consent, operational and clinical milestones above. Obtain the participating hospital’s sign-off on a limited, monitored pilot.
 4. **Future integrations** — Scope real dispatch, ABHA/ABDM, insurance and cross-facility exchange separately. Require provider agreements, sandbox verification and incident handling before enabling any live connection.

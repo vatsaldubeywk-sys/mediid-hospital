@@ -1,6 +1,12 @@
 # MediID
 
+[Open MediID](https://mediid-hospital.onrender.com) | [Video walkthrough](tutorial/MediID-Tutorial.mp4) | [Transcript](tutorial/Guide.md) | [Deployment guide](DEPLOYMENT.md)
+
 A full-stack JavaScript hospital admission demo. Patients maintain a reusable profile, show a QR card at reception, book a doctor and try first-aid and ambulance workflows. Use fictional records, contacts, files and messages only. All demo users share the same database.
+
+## Hosted access
+
+Create a patient account with a unique password of at least 12 characters. Staff accounts use separately provisioned credentials. The shared passwords and role shortcuts in the tutorial are for the local demo only. The hosted service uses Supabase PostgreSQL and secure one-hour sessions. First access may take a moment while the free instance wakes up.
 
 ## Start locally
 
@@ -15,9 +21,9 @@ Open [MediID](http://127.0.0.1:3000). On the prepared computer, dependencies are
 
 For the background instance, identify the listener with `Get-NetTCPConnection -LocalPort 3000 -State Listen`, verify its OwningProcess belongs to MediID in Task Manager, then stop that specific process before restarting. The logs are server.log and error.log.
 
-Without a DATABASE_URL, the app uses embedded PostgreSQL (PGlite) in ./data, applies the initial migration automatically and seeds the demo on startup. No cloud database or .env file is needed. Records and files persist across restarts. The first build can take a moment. If npm is blocked by PowerShell execution policy, use npm.cmd as shown above.
+Without a DATABASE_URL, the app uses embedded PostgreSQL (PGlite) in ./data, applies both bundled migrations automatically and seeds the demo on startup. No cloud database or .env file is needed. Records and files persist across restarts. The first build can take a moment. If npm is blocked by PowerShell execution policy, use npm.cmd as shown above.
 
-## Review walkthrough
+## Local review walkthrough
 
 Use the three demo cards on the home page or sign in with any of these accounts. The shared fictional password is `Demo@1234`. Use separate browser profiles or private windows to see different roles simultaneously. Tabs in one browser profile share a session.
 
@@ -42,7 +48,7 @@ Copy .env.example to .env only when changing defaults. Never commit .env, upload
 | --- | --- |
 | PORT | Defaults to 3000 on loopback |
 | DATA_DIR | Optional local PostgreSQL folder, defaults to ./data |
-| UPLOAD_DIR | Private proof files, defaults to ./uploads |
+| UPLOAD_DIR | Legacy local files only. New proof files are private database records. |
 | AI_API_KEY and AI_MODEL | Configure both to enable Gemini for non-urgent chat. Use a model that supports JSON responses via generateContent. Without them, the app shows an offline message. |
 | DATABASE_URL | Optional connection string for a separate PostgreSQL demo database |
 | SECURE_COOKIE | Set true when serving over HTTPS |
@@ -69,17 +75,6 @@ TypeScript checks plain JavaScript via checkJs. Vitest and Supertest run on an i
 - In a browser with speech input, check microphone consent and transcription. Confirm typed input remains usable without access.
 - With a test model key and fictional messages only, verify Gemini connectivity, the emergency banner and failure handling. Clinical review is required before any real use.
 
-## External PostgreSQL and deployment preparation
+## Hosted deployment
 
-For a **dedicated demo database**, set DATABASE_URL in .env and run these commands. Migrations modify the selected database. Only seed an isolated demo environment. The local server must be stopped before running a separate seed against the same embedded database.
-
-```powershell
-npx.cmd prisma migrate deploy
-npm.cmd run seed
-npm.cmd run build
-npm.cmd start
-```
-
-Prisma Studio can inspect an external PostgreSQL database via `npx.cmd prisma studio`. The embedded database is in-process. Tests verify its seeded rows and audit events directly.
-
-The server currently binds to loopback. A persistent Node host can put it behind an HTTPS reverse proxy preserving Host. Configure secure cookies and durable, private upload storage. A Vercel deployment would also need a serverless entry, shared rate limiting and a private object store. Do not publish this shared demo with real information. See [the review and roadmap](ROADMAP.md) and [implementation decisions](DECISIONS.md).
+See [release operations](DEPLOYMENT.md), [the roadmap](ROADMAP.md) and [implementation decisions](DECISIONS.md). The hosted application uses a dedicated database login and refuses the shared-password seed. The GitHub Actions example under scripts remains inactive until installed with workflow permissions.
