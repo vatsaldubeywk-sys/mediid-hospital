@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.render/
+.supabase/
+supabase/.temp/
+data/
+uploads/
+playwright-report/
+test-results/
+*.log
+tmp/

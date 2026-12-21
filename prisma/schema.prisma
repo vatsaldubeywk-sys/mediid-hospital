@@ -1,0 +1,198 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  PATIENT
+  DOCTOR
+  RECEPTION
+}
+
+enum ApptStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+  RESCHEDULED
+  COMPLETED
+  CANCELLED
+}
+
+enum AmbStatus {
+  REQUESTED
+  DISPATCHED
+  ARRIVED
+  CLOSED
+}
+
+model User {
+  id         String    @id @default(cuid())
+  name       String
+  email      String    @unique
+  phone      String?
+  password   String?
+  supabaseId String?   @unique
+  role       Role
+  createdAt  DateTime  @default(now())
+  consentAt  DateTime?
+  hospitalId String?
+  hospital   Hospital? @relation(fields: [hospitalId], references: [id])
+  patient    Patient?
+  doctor     Doctor?
+  sessions   Session[]
+
+  @@index([hospitalId])
+}
+
+model Session {
+  digest    String   @id
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+
+  @@index([expiresAt])
+  @@index([userId])
+}
+
+model Enrollment {
+  digest     String   @id
+  supabaseId String
+  email      String
+  expiresAt  DateTime
+
+  @@index([expiresAt])
+}
+
+model Proof {
+  patientId String  @id
+  patient   Patient @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  content   Bytes
+  extension String
+}
+
+model Patient {
+  id                String             @id @default(cuid())
+  userId            String             @unique
+  user              User               @relation(fields: [userId], references: [id])
+  patientCode       String             @unique
+  dob               DateTime
+  gender            String?
+  bloodGroup        String?
+  allergies         String[]
+  conditions        String[]
+  bpSystolic        Int?
+  bpDiastolic       Int?
+  sugarLevel        Float?
+  history           String?
+  govIdType         String?
+  govIdUrl          String?
+  proof             Proof?
+  insuranceProvider String?
+  insurancePolicyNo String?
+  emergencyName     String?
+  emergencyPhone    String?
+  updatedAt         DateTime           @updatedAt
+  appointments      Appointment[]
+  admissions        Admission[]
+  ambulance         AmbulanceRequest[]
+}
+
+model Hospital {
+  id         String             @id @default(cuid())
+  name       String
+  type       String
+  city       String
+  address    String
+  staff      User[]
+  doctors    Doctor[]
+  admissions Admission[]
+  ambulance  AmbulanceRequest[]
+}
+
+model Doctor {
+  id             String        @id @default(cuid())
+  userId         String        @unique
+  user           User          @relation(fields: [userId], references: [id])
+  specialization String
+  hospitalId     String
+  hospital       Hospital      @relation(fields: [hospitalId], references: [id])
+  slots          DoctorSlot[]
+  appointments   Appointment[]
+
+  @@index([hospitalId])
+}
+
+model DoctorSlot {
+  id          String       @id @default(cuid())
+  doctorId    String
+  doctor      Doctor       @relation(fields: [doctorId], references: [id])
+  startsAt    DateTime
+  endsAt      DateTime
+  booked      Boolean      @default(false)
+  appointment Appointment?
+
+  @@unique([doctorId, startsAt])
+}
+
+model Appointment {
+  id        String      @id @default(cuid())
+  patientId String
+  doctorId  String
+  slotId    String?     @unique
+  slot      DoctorSlot? @relation(fields: [slotId], references: [id])
+  startsAt  DateTime
+  reason    String
+  status    ApptStatus  @default(PENDING)
+  note      String?
+  createdAt DateTime    @default(now())
+  patient   Patient     @relation(fields: [patientId], references: [id])
+  doctor    Doctor      @relation(fields: [doctorId], references: [id])
+
+  @@index([doctorId, patientId])
+  @@index([patientId, startsAt])
+}
+
+model Admission {
+  id           String    @id @default(cuid())
+  patientId    String
+  hospitalId   String
+  admittedBy   String
+  ward         String?
+  reason       String
+  activeKey    String?   @unique
+  admittedAt   DateTime  @default(now())
+  dischargedAt DateTime?
+  patient      Patient   @relation(fields: [patientId], references: [id])
+  hospital     Hospital  @relation(fields: [hospitalId], references: [id])
+
+  @@index([hospitalId, dischargedAt])
+  @@index([patientId])
+}
+
+model AmbulanceRequest {
+  id         String    @id @default(cuid())
+  patientId  String
+  hospitalId String
+  lat        Float?
+  lng        Float?
+  address    String?
+  symptoms   String
+  status     AmbStatus @default(REQUESTED)
+  createdAt  DateTime  @default(now())
+  patient    Patient   @relation(fields: [patientId], references: [id])
+  hospital   Hospital  @relation(fields: [hospitalId], references: [id])
+
+  @@index([hospitalId, createdAt])
+  @@index([patientId, createdAt])
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  actorId   String
+  action    String
+  targetId  String?
+  createdAt DateTime @default(now())
+}

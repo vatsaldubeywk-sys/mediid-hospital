@@ -1,0 +1,172 @@
+1
+00:00:00,000 --> 00:00:06,320
+Welcome to MediID. Follow Maya from her first booking to hospital discharge. Select Try the demo.
+
+2
+00:00:06,360 --> 00:00:13,200
+These three cards open sample accounts for a patient, a doctor and a receptionist. Use fictional data only.
+
+3
+00:00:13,240 --> 00:00:19,280
+Returning users can sign in here. For Maya's first visit, select Create health ID.
+
+4
+00:00:19,320 --> 00:00:27,040
+Enter a name, date of birth, email and password. Review the consent statement, tick the box and create the account.
+
+5
+00:00:27,080 --> 00:00:33,160
+The QR code contains Maya's patient ID. Copy the code for reception, then open Edit my profile.
+
+6
+00:00:33,200 --> 00:00:39,840
+Check your personal details, including your phone number. Select Save and continue after each section.
+
+7
+00:00:39,880 --> 00:00:47,280
+Add blood group, blood pressure and sugar readings. List allergies and conditions separately, then save your history.
+
+8
+00:00:47,320 --> 00:00:54,760
+Choose a document type and a fictional sample file. Use a JPEG, PNG or PDF up to two megabytes.
+
+9
+00:00:54,800 --> 00:01:01,040
+Enter the sample insurance provider and policy number. Save to open the emergency contact section.
+
+10
+00:01:01,080 --> 00:01:07,120
+Enter the name and phone number of an emergency contact. Save the profile and return to the dashboard.
+
+11
+00:01:07,160 --> 00:01:13,600
+Allergies and conditions appear in red. Check profile completeness, then select Book appointment.
+
+12
+00:01:13,640 --> 00:01:19,440
+The Appointments page keeps your requests together. Use the button at the top right to start a booking.
+
+13
+00:01:19,480 --> 00:01:27,000
+Select a hospital, a specialty and a doctor. Here, Maya chooses Dr. Priya Nair at City General Hospital.
+
+14
+00:01:27,040 --> 00:01:33,520
+Choose a date and an available time in India Standard Time. Enter the reason for your visit and submit the request.
+
+15
+00:01:33,560 --> 00:01:40,040
+Pending means the time is reserved while the doctor reviews the request. You can cancel here if plans change.
+
+16
+00:01:40,080 --> 00:01:46,320
+In a separate browser profile, choose the Doctor demo account. This keeps Maya's session open.
+
+17
+00:01:46,360 --> 00:01:52,360
+Maya's request appears in the doctor's inbox. Check the allergy alert and open Patient summary.
+
+18
+00:01:52,400 --> 00:01:59,800
+Review Maya's self-reported details. The summary is read-only, and MediID records staff access in the audit log.
+
+19
+00:01:59,840 --> 00:02:06,400
+Back on the dashboard, the doctor can accept, reject or reschedule. Let's move Maya's appointment.
+
+20
+00:02:06,440 --> 00:02:11,840
+Choose another available slot. Add a note for Maya, then confirm the change.
+
+21
+00:02:11,880 --> 00:02:17,360
+The badge now says Rescheduled. Select Accept and confirm to finalize the new time.
+
+22
+00:02:17,400 --> 00:02:22,800
+Back in Maya's account, check the Accepted badge, the revised time and the doctor's note.
+
+23
+00:02:22,840 --> 00:02:27,400
+When Maya arrives, switch to the Reception demo account to start check-in.
+
+24
+00:02:27,440 --> 00:02:33,280
+Enter Maya's ID and select Look up. If you have her card, choose Scan QR instead.
+
+25
+00:02:33,320 --> 00:02:39,320
+Allow camera access and move the entire code into view. Here we're using a simulated camera.
+
+26
+00:02:39,360 --> 00:02:44,760
+Match the name and date of birth. Check the red alerts and review the sample proof if needed.
+
+27
+00:02:44,800 --> 00:02:49,760
+Enter the reason for admission. Add a ward if known, then select Admit.
+
+28
+00:02:49,800 --> 00:02:56,280
+The Active tab shows the ward, reason and admission time. When the stay ends, select Discharge.
+
+29
+00:02:56,320 --> 00:03:00,200
+Check that the confirmation names the correct patient before you proceed.
+
+30
+00:03:00,240 --> 00:03:05,400
+Open Discharged to find Maya's completed stay, with both admission and discharge times.
+
+31
+00:03:05,440 --> 00:03:11,600
+For a separate emergency simulation, use the dashboard shortcut or open First aid to describe symptoms.
+
+32
+00:03:11,640 --> 00:03:19,920
+Type a fictional example or use the microphone if supported. Send the message. General AI replies require Gemini setup.
+
+33
+00:03:19,960 --> 00:03:28,080
+This urgent phrase triggers an alert even without Gemini. The phone link is real. For practice, choose only the demo button.
+
+34
+00:03:28,120 --> 00:03:35,240
+The browser can share location with permission. Here we use simulated coordinates, then choose an address instead.
+
+35
+00:03:35,280 --> 00:03:43,080
+If location is denied, type a pickup address. Send demo request creates a record. No ambulance is sent.
+
+36
+00:03:43,120 --> 00:03:48,040
+The tracker starts at Requested. It checks for updates every ten seconds.
+
+37
+00:03:48,080 --> 00:03:54,080
+Reception opens Ambulance, checks the symptoms and pickup details, then uses Update status.
+
+38
+00:03:54,120 --> 00:03:57,920
+Choose Dispatched to record that the simulated ambulance is on its way.
+
+39
+00:03:57,960 --> 00:04:02,000
+At the simulated pickup point, change the status to Arrived.
+
+40
+00:04:02,040 --> 00:04:05,120
+Maya can now see the arrival on her timeline.
+
+41
+00:04:05,160 --> 00:04:08,400
+Reception selects Closed to complete the simulation.
+
+42
+00:04:08,440 --> 00:04:13,680
+The patient tracker now shows Closed. Use Sign out before sharing the device.
+
+43
+00:04:13,720 --> 00:04:21,840
+On a phone, use the menu to reach your card, appointments and first aid. Try all three roles with fictional data.
+
